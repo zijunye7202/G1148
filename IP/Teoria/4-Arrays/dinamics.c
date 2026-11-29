@@ -304,6 +304,7 @@ programa, informant blocs de memoria reservats que no s'han alliberat i d'altres
 gcc -Wall -Wextra -g -O0 programa.c -o programa valgrind --leak-check=full ./programa
 
 (-g) compila amb informacio de depuracio perque l'informe indiqui les linies del codi
+(-O0) optimizacio zero del codi font
 
 
 */
