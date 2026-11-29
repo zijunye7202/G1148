@@ -297,4 +297,13 @@ p = NULL; // perdem l'adreça abans d'alliberar-la
 
 sempre recordar alliberar amb free(p); abans de netejar l'adreça
 
+
+podem detectar fuites de memoria amb valgrind, una eina externa que analitza l'execucio d'un
+programa, informant blocs de memoria reservats que no s'han alliberat i d'altres errors.
+
+gcc -Wall -Wextra -g -O0 programa.c -o programa valgrind --leak-check=full ./programa
+
+(-g) compila amb informacio de depuracio perque l'informe indiqui les linies del codi
+
+
 */
