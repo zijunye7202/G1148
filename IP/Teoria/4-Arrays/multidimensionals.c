@@ -84,7 +84,7 @@ int main(void){
 // per recorrer l'array es requereixen 3 iteracions aniuats 
 // (N dimensions = N iteracions aniuats)
 
-#include <stdio.h>
+/* #include <stdio.h>
 #include <assert.h>
 #include <stdbool.h>
 
@@ -133,7 +133,9 @@ int main(void){
     }
 
     return 0;
-}
+} */
+
+
 
 
 

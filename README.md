@@ -10,7 +10,12 @@ UB Enginyeria Informàtica - Repositori Obsidian
 | **09:30–11:00**<br>ALG · Teo (B2)  | **09:30–11:00**<br>MD · Teo (B5)   | **10:00–12:00**<br>MD · Prob (B2)   | **10:00–11:30**<br>FFT · Prob (B2) | **11:00–14:00**<br>FFT · Lab (1F) |
 | **11:00–12:30**<br>ALG · Prob (B1) | **11:00–12:30**<br>IP · Prob (B2)  |                                     | **11:30–13:00**<br>IP · Lab (1B)   |                                   |
 
+## Tasques
 
+- [ ] Estudiar arrays dinamics 🔼 📅 2026-11-29
+- [ ] Estudiar algorismes de text i recursivitat 📅 2026-11-29 ⏫ 
+- [ ] Acabar exercicis conjunts 📅 2026-11-29 🔼 
+- [ ] Llistat 10 càlcul 📅 2026-11-29 🔼  
 
 
 
