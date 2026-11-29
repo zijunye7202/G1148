@@ -15,7 +15,8 @@ UB Enginyeria Informàtica - Repositori Obsidian
 - [x] Estudiar arrays dinamics 🔼 📅 2026-11-29 ✅ 2026-11-29
 - [ ] Estudiar algorismes de text i recursivitat 📅 2026-11-29 ⏫ 
 - [ ] Acabar exercicis conjunts 📅 2026-11-29 🔼 
-- [ ] Llistat 10 càlcul 📅 2026-11-29 🔼  
+- [ ] Llistat 10 càlcul 📅 2026-11-29 🔼 
+
 
 
 
