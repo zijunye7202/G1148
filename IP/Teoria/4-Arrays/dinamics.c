@@ -1,163 +1,300 @@
-/* 
-memoria dinamica: permet reservar memoria redimensionada en la zona anomenada heat
-requereixen funcions per assignar, gestionar i lliberar memoria de forma manual.
+/*
+
+sensor_porta: controla si la porta esta oberta
+sensor_finestra: controla si la finestra esta oberta
+
+variable controlador que indica quin sensor esta actiu (nomes 1)
+
+funcio canviar_sensor() que canvia el sensor actiu
+rep controlador i el nou sensor que s'ha d'activar
+i haura de desactivar el sensor previ (s'hi hi ha algun)
+
+fer que controlador passi a indicar el nou sensor 
+i activar-lo assignant valor true
+
+inicialment cap dels sensors esta actiu
 
 */
 
-// malloc(): funcio que reserva un bloc de memoria dinamica
-// que es fa per nombre de bytes i no elements
-// retorna una direccio de l'inici del bloc de memoria reservada
-// per tant l'assignacio es un punter a un tipus de dada especificada
+/* #include <stdio.h>
+#include <stdbool.h>
 
+void canviar_sensor(bool **controlador, bool **nou_sensor){
+    
+    **controlador = false;
+    **nou_sensor = true;
+
+    bool *sensor_previ = *controlador;
+    *controlador = *nou_sensor;
+    *nou_sensor = sensor_previ;
+
+}
+int main(void){
+
+    bool sensor_porta = false;
+    bool sensor_finestra = false;
+
+    printf("sensor_porta: %d\n", sensor_porta);
+    printf("sensor_finestra: %d\n", sensor_finestra);
+
+    bool *nou_sensor = &sensor_porta;
+    bool *controlador = &sensor_finestra;
+
+    for (int i = 0; i < 5; i++){
+
+        canviar_sensor(&controlador, &nou_sensor);
+        printf("sensor_porta: %d\n", sensor_porta);
+        printf("sensor_finestra: %d\n", sensor_finestra);
+
+    }
+
+    return 0; 
+    
+} */
+
+/* 
+#include <stdio.h>
+#include <stdbool.h>
+
+void canviar_sensor(bool **controlador, bool *sensor_nou){
+
+    if (*controlador != NULL){ // true si tenim la direccio del sensor previ
+
+        **controlador = false; // desactivem el sensor previ
+
+    }
+
+    *sensor_nou = true;
+    
+    *controlador = sensor_nou;
+
+}
+
+int main(void){
+
+    bool sensor_porta = false;
+    bool sensor_finestra = false; // no fer servir * ja que no volem passar bool *
+    
+    bool *controlador = NULL; // cap sensor actiu inicialment
+
+    for (int i = 0; i < 5; i++){
+
+        canviar_sensor(&controlador, &sensor_porta);
+        printf("sensor porta: %d\n", sensor_porta);
+        printf("sensor finestra: %d\n", sensor_finestra);
+
+        canviar_sensor(&controlador, &sensor_finestra);
+        printf("sensor porta: %d\n", sensor_porta);
+        printf("sensor finestra: %d\n", sensor_finestra);
+
+    }
+
+    return 0;
+
+}
+ */
+
+/*
+
+arrays dinamics bidimensionals amb punters a punters
+reservem espai per als punters de les files
+reservem per a cada fila, espai per als punters de les columnes (elements)
+notacio array m[i][j]
+
+
+*/
+
+
+/* #include <stdio.h>
 #include <stdlib.h>
 
 int main(void){
 
-    // podem reservar memoria amb elements segons el sizeof del tipus de dada    
-    int *p = malloc(5 * sizeof(int)); // bloc dinamic de 4 enters = 5 * 4 bytes = 20 bytes
+    int files = 3;
+    int columnes = 3;
+    int **m;
+    m = malloc(files * sizeof(int));
+    if (m == NULL) return 1;
+    
+    for (int i = 0; i < files; i++){
 
-    // el punter guarda una direccio i no pas el bloc de memoria
-    // si reassignem el punter a un altre objecte perdem la direccio
-    // llavors la reserva de memoria es permanent (fins que termini la funcio o el programa)
-
-    // calloc(): funcio similar a malloc pero amb 2 parametres, nombre d'elements nmemb 
-    // i mida d'elements size
-    // com que malloc() nomes reserva memoria pero no inicialitza (el bloc conte dades escombraria)
-    // llavors fem servir calloc per inicialitzar el bloc dinamic amb 0.
-
-    int *q = calloc(5, sizeof(int));
-
-    // malloc pot retornar la direccio del primer byte del bloc o NULL
-    // NULL implica que no s'ha pogut reservar memoria
-    // llavors es important comprovar que el punter no sigui NULL abans d'accedir els blocs
-    // no fer p[0] per accedir al primer element del bloc, ja que petara el programa
-
-    if (p == NULL){
-
-        return 1;
+        m[i] = malloc(columnes * sizeof(int));
+        
     }
 
-    /* 
-    
-    aqui si que podem accedir als blocs dinamics p[0] ... p[n-1] 
-    l'acces als elements es fa amb notacio d'arrays,
-    i el nombre d'elements es conserva en una variable separat, degut a que malloc
-    no sap el nombre d'elements que vols emmatgatzemar (nomes reconeix bytes)
-    
-    */
+    // alliberar una matriu dinamica
+    // alliberar cada fila i alliberar l'array de punters
 
-    int n = 5;
-    
-    for (int i = 0; i < n; i++){
+    for (int i = 0; i < files; i++){
 
-        p[i] = i * 10; // iterem segons el nombre d'elements n, modificant cada bloc d'enter
-
+        free(m[i]);
     }
 
-    /* 
-    free(): funcio que allibera la memoria dinamica utilitzada, on alliberar vol dir desvincular 
-    la reserva del bloc de memoria perque el sistema el pogui fer servir (no netegem les dades)
-    com que el bloc es alliberat, es necessari netejar la direccio del punter que apunta al bloc
-    previ, al contrari provocaria comportaments indeterminats si es fa reassignacions
-    */ 
+    free(m);
+    m = NULL;
 
-    free(p); // free(* ptr) admet com a parametre el punter del bloc dinamic alliberat
-    p = NULL; // bona practica per netejar la direccio del punter antic
+} */
 
-    /* 
-    realloc(): redimensiona el bloc de memoria reservada previament
-    rep el punter al bloc actual i una nova mida de bytes
-    retorna una direccio del nou bloc reservat, que pot no coincidir amb l'antic
-    (el sistema pot cercar espais de memoria en altres llocs)
+/*
 
-    en ampliar, les dades previes es mantenen i la nova zona no es inicialitzat (conte escombraries)
-    en disminuir, les dades fora del bloc reservat es perden
+sensors de temperatura
+nombre de sensors i mesuraments de cada sensor per teclat
+
+matriu bidimensional que reservi memoria dinamica per emmagatzemar les temperatures
+
+funcions per a reservar la memoria, introduir temperatures, calcular mitjana de cada sensor
+alliberar tota la memoria al finalitzar
+
+*/
+/* 
+#include <stdio.h>
+#include <stdlib.h>
+
+// reserva una matriu de files (sensors) i columnes (mesuraments)
+// retorna un punter a la matriu
+// si les files <= 0 i les columnes <= 0 o no hi ha memoria, retornar NULL    
+float **reservar_matriu(int files, int columnes);
+
+float **reservar_matriu(int files, int columnes){
+
+    if (files <= 0 || columnes <= 0) return NULL;
+
+    float **matriu; // array de punters, on cada punter apunta a un array de floats
+    matriu = malloc(files * sizeof(float *)); // reservem espai pels punters (files)
     
-    */
-
-    int *aux = realloc(p, (n+2) * sizeof(int));
-
-    /* 
-    fem servir punters auxiliars, ja que com a malloc, el punters poden retornar NULL,
-    cosa que implica que la direccio del punter antic es perd i la direccio actual es nula
-    per evitar aixo, sempre comprovar amb un punter auxiliar que no sigui buida per despres
-    reassignar el punter previ a la nova direccio
+    if (matriu == NULL) return NULL;
     
-    */
+    for (int i = 0; i < files; i++){
 
-    int nova_mida = n + 2;
-
-    if (aux != NULL){
-
-        p = aux;
-        n = nova_mida; // reassignem la nova mida del bloc reservat
-    
-    }
-
-    else {
-
-        // p segueix apuntant la direccio previa
-    }
-
-    /*
-    
-    ampliar un array: fem un realloc amb una nova mida major
-
-    if (aux != NULL){
-    
-        p = aux;
-        n = nova_mida; 
-
-        p[n] = 4;
-        p[n+1] = 14;
-    
-    }
-
-    com que hem ampliat el bloc (8 bytes) llavors el bloc admet 2 elements, accedides amb
-    index [n] i [n+1] ja que l'interval d'indexs es [0 - n+2)
-
-    reduir un array: fem un realloc amb una mida menor
-
-    for (int i = k, i < n - 1; i++){
-
-        p[i] = p[i+1] // substituim l'element k pel següent i movem els elements posteriors        
+        matriu[i] = malloc(columnes * sizeof(float)); // array de floats (columnes)
 
     }
 
-    nova_mida = n - 1;
+    return matriu; // la funcio retorna float **, posar *matriu retornaria la primera fila
 
-    // un cop hem eliminat i desplaçat els elements actualitzem el punter i la nova mida
+}
 
-    if (aux != NULL){
+// llegeix per teclat (scanf) les temperatures a la matriu m
+// retorna nombre de temperatures llegides(files*columnes si tot ha anat be)
+// si m es NULL retornar 0, si retorna menys de files*columnes llavors l'entrada no era valida
+int llegir_temperatures(float **m, int files, int columnes);
+
+int llegir_temperatures(float **m, int files, int columnes){
+
+    if (m == NULL) return 0;
+
+    int lectures = 0;
+
+    for (int i = 0; i < files; i++){
+
+        for (int j = 0; j < columnes; j++){
+
+            if(scanf("%f", &m[i][j]) == 1){ // si s'aconsegueix llegir un float
+
+                lectures++;
+            }
+
+        }
+
+    }
+
+    return lectures;
+
+}
+
+// calcula la mitjana d'un sensor (una fila de m) i la guarda a *mitjana
+// retornar 0 si OK
+// retornar -1 si m o mitjana son NULL, sensor < 0 o columnes <= 0
+int calcular_mitjana(float **m, int sensor, int columnes, float *mitjana);
+
+int calcular_mitjana(float **m, int sensor, int columnes, float *mitjana){
+
+    if (sensor < 0 || columnes <= 0) return -1;
+    if (m == NULL || mitjana == NULL) return -1;
+
+    *mitjana = 0.0; // inicialitzar, netejar les dades escombraries
     
-        p = aux;
-        n = nova_mida;  
+    float suma = 0;
+
+    for (int i = 0; i < columnes; i++){
+
+        suma += m[sensor][i];
     
     }
-    
-    */
 
-    /* 
-    
-    punters a punters
+    *mitjana = suma / (float)columnes;
 
-    int a = 18;
-    int *p = &a; // punter a int
-    int **q = &p; // punter a punter a int
+    return 0;
 
-    **q = 100; // contingut de l'objecte apuntat (punter a enter)
-    printf("%d", a); // 100
+}
 
-    
-    
-    
-    */
+// mostra per pantalla la mitjana de cada sensor (fer servir calcular_mitjana)
+// retornar res
+// si m es NULL no mostrar res; si falla el calcul d'un sensor, se'l salta
+void mostrar_mitjanes(float **m, int files, int columnes);
+
+void mostrar_mitjanes(float **m, int files, int columnes){
+
+    if (m != NULL){
+
+        for (int i = 0; i < files; i++){
+
+            float mitjana = 0; 
+            
+            int resultat = calcular_mitjana(m, i, columnes, &mitjana);
+
+            if (resultat == 0){
+
+                printf("La mitjana del sensor %d es de %.3f graus", i+1, mitjana);
+            
+            }  
+
+        }
+
+    }   
+
+}
+
+// allibera cada fila de m, despres el vector (array) de punters
+// retornar res
+// si m es NULL no fa res (no te errors)
+void lliberar_matriu(float **m, int files);
+
+void lliberar_matriu(float **m, int files){
+
+    if (m != NULL){
+
+        for(int i = 0; i < files; i++){
+
+            free(m[i]); // alliberem cada fila (punter)
+        
+        }
+
+        free(m); // alliberem l'array de punters
+        m = NULL; // netejem la direccio previa
+
+    }
+
+}
+
+int main(void){
 
 }
 
 
+ */
 
+/*
 
+fuites de memoria o memory leaks: quan reservem memoria dinamica i no l'alliberem, on es perd
+o sobreescriu el punter amb la direccio del bloc dinamic reservat
 
+int *p = malloc(5 * sizeof(int));
 
+// utilitzem p
 
+p = NULL; // perdem l'adreça abans d'alliberar-la
+
+sempre recordar alliberar amb free(p); abans de netejar l'adreça
+
+*/
