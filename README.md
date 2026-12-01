@@ -12,10 +12,11 @@ UB Enginyeria Informàtica - Repositori Obsidian
 
 ## Tasques
 
-- [x] Estudiar arrays dinamics 🔼 📅 2026-11-29 ✅ 2026-11-29
-- [ ] Estudiar algorismes de text i recursivitat 📅 2026-11-29 ⏫ 
-- [ ] Acabar exercicis conjunts 📅 2026-11-29 🔼 
-- [ ] Llistat 10 càlcul 📅 2026-11-29 🔼 
+- [ ] Estudiar recursivitat 📅 2026-12-01 ⏫ 
+- [ ] Acabar exercicis conjunts 📅 2026-12-01 🔼 
+- [ ] Llistat 10 càlcul 📅 2026-12-01 🔼 
+- [ ] Pràctica 2 📅 2026-12-01 🔼 
+- [ ] Treball autònom 📅 2026-12-01 🔽 
 
 
 
