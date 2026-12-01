@@ -12,7 +12,7 @@ UB Enginyeria Informàtica - Repositori Obsidian
 
 ## Tasques
 
-- [ ] Estudiar recursivitat 📅 2026-12-01 ⏫ 
+- [x] Estudiar recursivitat ⏫ 📅 2026-12-01 ✅ 2026-12-01
 - [ ] Acabar exercicis conjunts 📅 2026-12-01 🔼 
 - [ ] Llistat 10 càlcul 📅 2026-12-01 🔼 
 - [ ] Pràctica 2 📅 2026-12-01 🔼 
